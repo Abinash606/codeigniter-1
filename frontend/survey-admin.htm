@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | SurveyCloud</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>/* Paste CSS here */</style>
+    <style>
+        /* Specific Admin Styles */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            position: fixed;
+            color: white;
+            z-index: 1000;
+        }
+        .main-content { margin-left: 280px; padding: 2rem; }
+        .nav-link { color: rgba(255,255,255,0.7); padding: 12px 20px; border-radius: 12px; margin-bottom: 5px; transition: 0.2s; }
+        .nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.1); color: white; }
+        .nav-link i { width: 25px; }
+        .table-wow thead th { background: transparent; border-bottom: 2px solid #e2e8f0; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+        .table-wow td { vertical-align: middle; padding: 1rem 0.5rem; }
+        @media(max-width: 992px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar d-flex flex-column p-4">
+        <a href="/" class="d-flex align-items-center mb-5 text-decoration-none text-white">
+            <i class="fa-solid fa-layer-group fa-2x me-3 text-primary"></i>
+            <span class="fs-4 fw-bold">AdminPanel</span>
+        </a>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+                <a href="#" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+            <li>
+                <a href="#" class="nav-link"><i class="fa-solid fa-building"></i> Companies</a>
+            </li>
+            <li>
+                <a href="#" class="nav-link"><i class="fa-solid fa-list-check"></i> Surveys</a>
+            </li>
+            <li>
+                <a href="#" class="nav-link"><i class="fa-solid fa-users"></i> Users</a>
+            </li>
+            <li>
+                <a href="#" class="nav-link"><i class="fa-solid fa-money-bill-transfer"></i> Payouts</a>
+            </li>
+        </ul>
+        <div class="mt-auto">
+            <a href="#" class="nav-link text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold text-white mb-0">Overview</h2>
+                <p class="text-white-50">Welcome back, Administrator.</p>
+            </div>
+            <button class="btn btn-wow" data-bs-toggle="modal" data-bs-target="#createSurveyModal">
+                <i class="fa-solid fa-plus me-2"></i>New Survey
+            </button>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="glass-panel p-4 d-flex align-items-center bg-white">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="fa-solid fa-users text-primary fa-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">1,240</h4>
+                        <small class="text-muted">Active Users</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-panel p-4 d-flex align-items-center bg-white">
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="fa-solid fa-file-signature text-success fa-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">856</h4>
+                        <small class="text-muted">Responses Today</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-panel p-4 d-flex align-items-center bg-white">
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="fa-solid fa-briefcase text-warning fa-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">12</h4>
+                        <small class="text-muted">Active Clients</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel bg-white p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Recent Surveys</h5>
+                <div class="input-group w-25">
+                    <span class="input-group-text bg-light border-0"><i class="fa-solid fa-search"></i></span>
+                    <input type="text" class="form-control bg-light border-0" placeholder="Search...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-wow table-hover">
+                    <thead>
+                        <tr>
+                            <th>Survey Title</th>
+                            <th>Company</th>
+                            <th>Responses</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="fw-bold">Global Software Usage</div>
+                                <small class="text-muted">ID: #SUR-2026-01</small>
+                            </td>
+                            <td>TechGlobal Inc.</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress w-50 me-2" style="height: 5px;">
+                                        <div class="progress-bar bg-primary" style="width: 75%"></div>
+                                    </div>
+                                    <small>750/1000</small>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn btn-sm btn-light rounded-circle text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="fw-bold">Beverage Preferences</div>
+                                <small class="text-muted">ID: #SUR-2026-02</small>
+                            </td>
+                            <td>BevCo Ltd.</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress w-50 me-2" style="height: 5px;">
+                                        <div class="progress-bar bg-warning" style="width: 20%"></div>
+                                    </div>
+                                    <small>20/100</small>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn btn-sm btn-light rounded-circle text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="fw-bold">Q4 Employee Satisfaction</div>
+                                <small class="text-muted">ID: #SUR-2026-03</small>
+                            </td>
+                            <td>Internal</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress w-50 me-2" style="height: 5px;">
+                                        <div class="progress-bar bg-secondary" style="width: 0%"></div>
+                                    </div>
+                                    <small>0/500</small>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-draft">Draft</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-sm btn-light rounded-circle text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="createSurveyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Campaign</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body bg-white p-4">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Survey Title</label>
+                                <input type="text" class="form-control form-control-wow" placeholder="e.g. 2026 Mobile Trends">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Client Company</label>
+                                <select class="form-select form-control-wow">
+                                    <option>TechGlobal Inc.</option>
+                                    <option>BevCo Ltd.</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Payout Per User ($)</label>
+                                <input type="number" class="form-control form-control-wow" placeholder="5.00">
+                            </div>
+                            <div class="col-12 text-end mt-4">
+                                <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-wow">Create & Add Questions</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
